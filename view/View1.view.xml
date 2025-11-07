@@ -1,0 +1,33 @@
+<mvc:View controllerName="ui5.trail.smartlist.controller.View1"
+ xmlns:mvc="sap.ui.core.mvc"
+ xmlns="sap.m"
+  xmlns:smartList="sap.ui.comp.smartlist"
+   xmlns:core="sap.ui.core"
+    height="100%">
+    <App>
+     <Page title="Products Overview">
+     <smartList:SmartList id="ProductSmartList"
+     entitySet="Products"
+      header="Product List"
+      showRowCount="true"
+      showFullScreenButton="true"
+       enableAutoBinding="true"
+        selectFields="ID,Name,Description,ReleaseDate,Rating,Price">
+         <smartList:listItemTemplate>
+         <ObjectListItem title="{Name}"
+          number="{Price}"
+          numberUnit="USD"
+          intro="Product ID: {ID}"
+           type="Active"
+           press=".onItemPress">
+           <attributes>
+            <ObjectAttribute title="Description" text="{Description}" />
+             <ObjectAttribute title="Release Date" text="{path: 'ReleaseDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'medium' }}" />
+              <ObjectAttribute title="Rating" text="{Rating}" />
+              </attributes>
+              </ObjectListItem>
+               </smartList:listItemTemplate>
+               </smartList:SmartList>
+                </Page>
+                </App>
+  </mvc:View>

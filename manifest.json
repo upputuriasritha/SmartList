@@ -1,0 +1,130 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "ui5.trail.smartlist",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.19.3",
+      "toolsId": "55af8a6c-6c66-46c5-844f-61e43d79f18e"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/V2/(S(dmhsmdua4xp1cobtdn4za3ky))/OData/OData.svc/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.142.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "ui5.trail.smartlist.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "useBatch":false
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "ui5.trail.smartlist.view",
+        "async": true,
+        "viewPath": "ui5.trail.smartlist.view"
+      },
+      "routes": [
+        {
+      "pattern": "",
+      "name": "overview",
+      "target": "overview"
+    },
+    {
+      "pattern": "detail/{productPath}",
+      "name": "detail",
+      "target": "detail"
+    }
+      ],
+      "targets": {
+         "overview": {
+      "viewType": "XML",
+      "transition": "slide",
+      "clearControlAggregation": false,
+      "viewName": "View1",
+      "viewId": "Invoices1",
+      "viewLevel": 1
+    },
+    "detail": {
+      "viewType": "XML",
+      "viewName": "Detail",
+      "viewId": "Detail",
+      "viewLevel": 2
+    }
+      }
+    },
+    "rootView": {
+      "viewName": "ui5.trail.smartlist.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

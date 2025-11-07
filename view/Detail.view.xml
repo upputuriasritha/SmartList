@@ -1,0 +1,69 @@
+<mvc:View
+  controllerName="ui5.trail.smartlist.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:smartForm="sap.ui.comp.smartform"
+    xmlns:smartField="sap.ui.comp.smartfield"
+    displayBlock="true">
+ 
+    <Page title="Product Details" showNavButton="true" navButtonPress=".onNavBack">
+ 
+        <content>
+            <VBox class="sapUiSmallMargin">
+ 
+                <!-- SmartForm for Product Details -->
+                <smartForm:SmartForm
+                    id="smartFormProduct"
+                   
+                    editTogglable="true"
+                    title="{Name}"
+                    flexEnabled="false"
+                    class="sapUiSmallMarginTop">
+ 
+                    <smartForm:Group id="group1" label="Product Information">
+ 
+                        <smartForm:GroupElement label="Product ID">
+                            <smartField:SmartField id="sfId" value="{ID}" />
+                        </smartForm:GroupElement>
+ 
+                        <smartForm:GroupElement label="Name">
+                            <smartField:SmartField id="sfName" value="{Name}" />
+                        </smartForm:GroupElement>
+ 
+                        <smartForm:GroupElement label="Description">
+                            <smartField:SmartField id="sfDescription" value="{Description}" />
+                        </smartForm:GroupElement>
+ 
+                        <smartForm:GroupElement label="Release Date">
+                            <smartField:SmartField id="sfReleaseDate" value="{ReleaseDate}" />
+                        </smartForm:GroupElement>
+ 
+                        <smartForm:GroupElement label="Rating">
+                            <smartField:SmartField id="sfRating" value="{Rating}" />
+                        </smartForm:GroupElement>
+ 
+                        <smartForm:GroupElement label="Price">
+                            <smartField:SmartField id="sfPrice" value="{Price}" />
+                        </smartForm:GroupElement>
+ 
+                    </smartForm:Group>
+                </smartForm:SmartForm>
+ 
+            </VBox>
+        </content>
+ 
+        <!-- Footer with CRUD Buttons -->
+        <footer>
+            <Bar id="idFooter">
+                <contentRight>
+                    <Button text="Create" icon="sap-icon://add" type="Accept" press=".onCreatePress" class="sapUiTinyMarginEnd"/>
+                    <Button text="Update" icon="sap-icon://edit" type="Emphasized" press=".onUpdatePress" class="sapUiTinyMarginEnd"/>
+                    <Button text="Delete" icon="sap-icon://delete" type="Reject" press=".onDeletePress"/>
+                </contentRight>
+            </Bar>
+        </footer>
+ 
+    </Page>
+</mvc:View>
+ 
+ 
